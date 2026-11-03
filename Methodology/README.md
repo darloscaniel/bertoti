@@ -7,7 +7,7 @@ escaláveis.
 Minha experiência percorre todo o ciclo de vida do software: desenvolvimento back-end com
 Java/Spring Boot, Python/Django, PHP/Laravel e .NET, construção de interfaces com Vue.js e
 TypeScript, modelagem e otimização de bancos de dados relacionais, testes automatizados e
-práticas de DevOps com Docker, CI/CD e Kubernetes.
+práticas de DevOps com Docker, CI/CD ue Kubernetes.
 
 Gosto de transformar requisitos de negócio complexos em soluções simples e robustas. Seja no
 desenho de APIs REST, na construção de sistemas corporativos, na otimização de consultas ou na
@@ -609,37 +609,127 @@ Fui responsável pela construção e manutenção da esteira de CI/CD dos reposi
 </details>
 
 <details>
-<summary><strong>2026-2 (6º Semestre) — A definir</strong></summary>
+<summary><strong>2026-2 (6º Semestre) — Akpedia</strong></summary>
 
 <br>
 
-_Descrição do projeto a ser preenchida._
+Projeto desenvolvido para a empresa parceira Akaer, empresa brasileira de engenharia sediada em São José dos Campos, que atua nos setores aeronáutico, espacial e de defesa com projeto estrutural, engenharia de produto e integração de sistemas de alta complexidade.
+\
+\
+O objetivo do projeto foi construir o Akpedia, uma solução de classificação automatizada de documentos técnicos, capaz de organizar o grande volume de documentação de engenharia produzido ao longo do ciclo de vida de um programa e facilitar a busca e a recuperação dessas informações.
+\
+\
+A aplicação reúne busca semântica por palavra, frase ou pergunta em linguagem natural, envio de novos documentos com sugestão automática de categoria, fila de aprovação para curadoria humana, indexação assíncrona do conteúdo dos documentos e controle de acesso por perfil e departamento. A solução foi dividida em três serviços: um back-end em Java/Spring Boot, um serviço de Machine Learning em Python/FastAPI e um front-end em Vue.js 3.
 
 <div align="center">
 <table>
   <tr>
-    <td><!-- <img src="assets/6_semestre/imagem-1.png" alt="" width="450" /> --></td>
-    <td><!-- <img src="assets/6_semestre/imagem-2.png" alt="" width="450" /> --></td>
+    <td><!-- <img src="assets/6_semestre/akpedia-busca.png" alt="Tela de busca do Akpedia." width="450" /> --></td>
+    <td><!-- <img src="assets/6_semestre/akpedia-aprovacao.png" alt="Fila de aprovação de documentos do Akpedia." width="450" /> --></td>
   </tr>
 </table>
 </div>
 
-<!-- [REPOSITÓRIO](url-do-repositorio) -->
+[REPOSITÓRIO](https://github.com/Steam-Ducks/akpedia)
 
 ### Tecnologias Utilizadas
 
-- _A definir._
+- **Java 17** - Linguagem utilizada no desenvolvimento do back-end principal da aplicação.
+- **Spring Boot** - Framework utilizado na construção da API REST, com Spring Data JPA, Bean Validation, Actuator e Spring Data Redis.
+- **Python** - Linguagem utilizada no serviço de processamento de documentos e geração de embeddings.
+- **FastAPI** - Framework utilizado na construção da API do serviço de Machine Learning.
+- **Sentence Transformers (multilingual-e5-small)** - Modelo utilizado para gerar os embeddings dos trechos dos documentos e das consultas de busca semântica.
+- **PostgreSQL / pgvector** - SGBD utilizado na persistência dos dados, com a extensão pgvector para armazenar e comparar os vetores da busca semântica.
+- **Flyway** - Ferramenta utilizada no versionamento das migrações do banco de dados.
+- **Redis (Streams)** - Utilizado como fila de indexação entre o back-end e o worker de processamento de documentos.
+- **Vue.js 3 / TypeScript** - Framework e linguagem utilizados no desenvolvimento da interface da aplicação web.
+- **Swagger / springdoc-openapi** - Utilizado na documentação interativa da API.
+- **Docker / Dev Containers** - Utilizados para padronizar o ambiente de desenvolvimento e subir os serviços de apoio (banco, Redis e conversão de documentos).
+- **GitHub Actions** - Plataforma utilizada na integração contínua dos três repositórios.
+- **JUnit, Pytest e Vitest** - Ferramentas utilizadas nos testes automatizados do back-end, do serviço de ML e do front-end.
+- **Git** - Ferramenta de controle de versão e colaboração em equipe, mantendo o histórico de alterações do código.
+- **GitHub** - Plataforma onde os repositórios do projeto foram hospedados.
 
 ### Contribuições Pessoais
 
-- _A definir._
+**Serviço de Machine Learning (Python / FastAPI) :**
+
+Fui responsável pela base do serviço de processamento de documentos e geração de embeddings, que sustenta toda a busca semântica do projeto. As principais entregas foram:
+
+- Implementação da rota de processamento de documentos, que extrai o texto, divide o conteúdo em trechos (chunks) e gera os embeddings de cada um, com limite de tamanho de upload (413 para arquivos grandes demais, sem carregar o arquivo inteiro em memória) e modelo configurável por variável de ambiente.
+
+- Implementação da rota de embedding de consultas, separando o contrato entre vetorização de documentos e de consultas para aplicar automaticamente os prefixos `passage:` e `query:` exigidos pelos modelos e5, evitando uma perda silenciosa de qualidade na busca.
+
+- Carregamento do modelo na inicialização da aplicação, e não na primeira requisição: a primeira chamada caiu de cerca de 32 segundos para pouco mais de 0,1 segundo.
+
+- Criação do estágio de desenvolvimento da imagem Docker, com hot reload, ferramentas de teste e cache do modelo, e testes marcados como `slow` contra o modelo real, mantidos fora da esteira de CI.
+
+**Integração entre os Serviços (Java / Spring Boot) :**
+
+- Criação do `EmbeddingClient`, o ponto único de comunicação do back-end com o serviço de ML, com timeouts de conexão e leitura configurados e tradução das falhas em respostas que o cliente consegue tratar (503 quando o serviço está fora, 4xx repassado quando o erro é da entrada e 502 nos demais casos).
+
+- Documentação da API com springdoc/Swagger e correção das respostas de erro da rota de arquivos, que eram recusadas pelo Swagger UI por causa do cabeçalho `Accept`.
+
+**Fluxo de Aprovação de Documentos :**
+
+- Criação dos campos de revisão do documento e da carga inicial do catálogo de categorias via migração Flyway, com testes de schema.
+
+- Alteração do upload para gravar o documento como pendente de aprovação, sem indexá-lo, junto com a categoria sugerida e o grau de confiança da sugestão.
+
+- Implementação da rota paginada da fila de aprovação (`GET /api/v1/documents/pending`), com ordenação estável e um envelope de paginação próprio em vez do formato instável do `Page` do Spring.
+
+**Indexação Assíncrona com Redis Streams :**
+
+Fui responsável pela fila que leva os documentos aprovados até o worker de indexação. As principais entregas foram:
+
+- Provisionamento do Redis no ambiente e na esteira de CI, com criação idempotente do grupo de consumidores da stream `documents:processing` na subida do servidor.
+
+- Criação das rotas internas usadas pelo worker para baixar o arquivo e devolver os embeddings ou a falha do processamento, protegidas por token (`X-Internal-Token`). A gravação é idempotente e transacional, com bloqueio do documento, e a confirmação da mensagem (`XACK`) só acontece depois do commit, para que nenhum resultado se perca.
+
+- Recuperação de mensagens de workers interrompidos com `XAUTOCLAIM`: mensagens paradas são reenviadas e, após três entregas sem resultado, o documento é marcado como `FAILED`. Também criei a rota de reprocessamento de documentos com falha.
+
+- Integração do worker ao comando `akpedia run` do ambiente de desenvolvimento, compartilhando o token interno entre o servidor e o worker.
+
+**Revisão de Código e Integração :**
+
+- Revisão e merge de Pull Requests dos colegas nos repositórios `akpedia-server`, `akpedia-ml` e `akpedia-client`, incluindo a resolução de conflitos ao integrar a `develop` nas branches das tarefas.
+
+**Documentação e Versionamento :**
+
+- Documentação técnica de cada entrega nos READMEs dos serviços (rotas, códigos de erro, variáveis de ambiente e comportamento em caso de falha), padronização dos comentários do código em inglês e commits rastreáveis aos cards do board (`type(AKP-NNN): descrição`).
 
 ### Hard Skills
 
-- _A definir._
+- **Python / FastAPI** - Construção de rotas de processamento de documentos e de embedding de consultas, com configuração centralizada, carregamento do modelo no ciclo de vida da aplicação (lifespan) e respostas de erro padronizadas e compartilhadas entre as rotas.
+
+- **Machine Learning / Busca Semântica** - Uso de modelos de embedding (Sentence Transformers, família e5), divisão de documentos em trechos, vetores normalizados de 384 dimensões e compreensão de como o papel de cada texto (documento ou consulta) afeta a qualidade da busca.
+
+- **Java / Spring Boot** - Desenvolvimento de controllers, services e clientes HTTP com tratamento de falhas e timeouts, filtros de autenticação para rotas internas, tarefas agendadas e paginação, com testes de unidade, de slice web e de timeouts sobre sockets reais.
+
+- **Redis Streams** - Uso de grupos de consumidores, `XADD`, `XACK`, `XPENDING` e `XAUTOCLAIM` para construir uma fila de processamento confiável, com reenvio, limite de tentativas e confirmação apenas após a gravação.
+
+- **PostgreSQL / pgvector / Flyway** - Armazenamento de embeddings para busca vetorial, migrações versionadas com carga de dados de referência e uso de transações com bloqueio de linha (`SELECT ... FOR UPDATE`) para evitar gravações duplicadas.
+
+- **Sistemas Distribuídos** - Comunicação entre serviços independentes, idempotência, garantia de entrega "pelo menos uma vez" e tratamento de cenários de falha parcial (serviço fora do ar, worker interrompido, confirmação perdida).
+
+- **Docker** - Imagens com estágio de desenvolvimento, cache de modelo e serviços de apoio (Redis) no Docker Compose e na esteira de CI.
+
+- **Testes Automatizados** - Testes com JUnit e Mockito no back-end e Pytest (com fakeredis) no serviço de ML, separando os testes lentos que dependem do modelo real.
+
+- **Git** - Trabalho com três repositórios como submódulos, branches por card, Conventional Commits com o código da tarefa e resolução de conflitos na integração com a `develop`.
+
+- **GitHub** - Revisão e merge de Pull Requests e configuração dos serviços utilizados pelos workflows de CI.
 
 ### Soft Skills
 
-- _A definir._
+- **Autonomia técnica** - Depois de atuar como Product Owner no 3º semestre e como Scrum Master no 5º, voltei ao time de desenvolvimento assumindo as partes mais técnicas e menos visíveis do sistema, como o serviço de ML e a fila de indexação, de forma autônoma e com decisões bem justificadas.
+
+- **Pensamento crítico e atenção a falhas** - Construir a comunicação entre serviços exigiu pensar no que acontece quando algo dá errado: um serviço que para de responder, um worker que cai no meio de um documento ou uma confirmação que se perde. Antecipar esses cenários foi tão importante quanto fazer o caminho feliz funcionar.
+
+- **Colaboração e revisão de código** - A revisão das Pull Requests dos colegas e a integração das branches com a `develop` exigiram leitura cuidadosa do código de outras pessoas e conversas para resolver conflitos sem descartar o trabalho de ninguém.
+
+- **Comunicação técnica** - Cada entrega foi acompanhada de mensagens de commit e documentação explicando não só o que mudou, mas por que, facilitando a revisão e o uso das rotas pelo restante da equipe.
+
+- **Aprendizado contínuo** - O projeto exigiu aprender tecnologias novas em pouco tempo, como modelos de embedding, busca vetorial e Redis Streams, e aplicá-las no projeto dentro do prazo de cada sprint.
 
 </details>
