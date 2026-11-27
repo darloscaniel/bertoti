@@ -5,9 +5,10 @@ Desenvolvedor Full-Stack apaixonado por construir aplicações confiáveis, sust
 escaláveis.
 
 Minha experiência percorre todo o ciclo de vida do software: desenvolvimento back-end com
-Java/Spring Boot, Python/Django, PHP/Laravel e .NET, construção de interfaces com Vue.js e
-TypeScript, modelagem e otimização de bancos de dados relacionais, testes automatizados e
-práticas de DevOps com Docker, CI/CD ue Kubernetes.
+Java/Spring Boot, Python/Django, Python/FastAPI, PHP/Laravel e .NET, construção de interfaces com
+Vue.js e TypeScript, modelagem e otimização de bancos de dados relacionais, autenticação e
+controle de acesso com Keycloak, integração entre serviços com filas de mensagens, busca
+semântica com embeddings, testes automatizados e práticas de DevOps com Docker e CI/CD.
 
 Gosto de transformar requisitos de negócio complexos em soluções simples e robustas. Seja no
 desenho de APIs REST, na construção de sistemas corporativos, na otimização de consultas ou na
@@ -24,15 +25,21 @@ aprendizado contínuo, colaboração e atenção à qualidade, não apenas de es
 
 ## Meus Principais Conhecimentos
 
-- **Desenvolvimento Back-End:** Java (Spring Boot), Python (Django REST Framework), PHP (Laravel) e .NET/C#, com construção de APIs RESTful, autenticação e autorização com JWT, organização em camadas (Controller, Service, Repository) e integração com serviços e APIs de terceiros.
+- **Desenvolvimento Back-End:** Java (Spring Boot), Python (Django REST Framework e FastAPI), PHP (Laravel) e .NET/C#, com construção de APIs RESTful, organização em camadas (Controller, Service, Repository), clientes HTTP com timeouts e tratamento de falhas e integração com serviços e APIs de terceiros.
+
+- **Segurança e Privacidade (LGPD):** Autenticação e autorização com Keycloak (OpenID Connect e tokens JWT), controle de acesso por papéis e por setor, gestão de usuários pela Admin API do Keycloak, trilha de auditoria das requisições, termos de uso versionados com registro de aceite e exclusão de conta pelo próprio titular.
+
+- **Sistemas Distribuídos e Mensageria:** Comunicação entre serviços independentes, filas de processamento com Redis Streams (grupos de consumidores e confirmação após a gravação), idempotência e tratamento de falhas parciais.
+
+- **Machine Learning Aplicado:** Geração de embeddings com Sentence Transformers, divisão de documentos em trechos e busca semântica com vetores armazenados no PostgreSQL (pgvector).
 
 - **Desenvolvimento Front-End:** Vue.js 3 (Composition API), TypeScript e JavaScript, com criação de componentes reutilizáveis, consumo de APIs REST e cuidado com usabilidade e consistência visual.
 
-- **Banco de Dados:** Modelagem conceitual, lógica e física com PostgreSQL, MySQL, Oracle e Supabase. Escrita e otimização de consultas SQL, definição de relacionamentos e restrições de integridade, normalização, mapeamento objeto-relacional com JPA/Hibernate e noções de modelagem dimensional para Data Warehouse.
+- **Banco de Dados:** Modelagem conceitual, lógica e física com PostgreSQL, MySQL, Oracle e Supabase. Escrita e otimização de consultas SQL, definição de relacionamentos e restrições de integridade, normalização, mapeamento objeto-relacional com JPA/Hibernate, migrações versionadas com Flyway, busca vetorial com pgvector e noções de modelagem dimensional para Data Warehouse.
 
 - **Testes e Qualidade:** Testes unitários e de integração com JUnit, pytest e Vitest, testes ponta a ponta com Playwright, análise estática com SonarCloud, code review, refatoração e atenção a legibilidade, desempenho e manutenibilidade do código.
 
-- **DevOps e Infraestrutura:** Docker para padronização de ambientes, noções de Kubernetes e orquestração de contêineres, pipelines de CI/CD com GitHub Actions e automação do fluxo de build, release e deploy.
+- **DevOps e Infraestrutura:** Docker, Docker Compose e Dev Containers para padronização de ambientes, nginx como proxy reverso, noções de Kubernetes e orquestração de contêineres, pipelines de CI/CD com GitHub Actions e automação do fluxo de build, release e deploy.
 
 - **Arquitetura e Engenharia de Software:** Programação Orientada a Objetos, padrões de projeto, arquitetura em camadas, princípios de código limpo e interesse por sistemas distribuídos e computação em nuvem.
 
@@ -476,7 +483,7 @@ Contribuí com componentes do dashboard ligados aos indicadores e à integraçã
 </details>
 
 <details>
-<summary><strong>2026-1 (5º Semestre) — SCAR </summary>
+<summary><strong>2026-1 (5º Semestre) — SCAR</strong></summary>
 
 <br>
 
@@ -619,13 +626,25 @@ Projeto desenvolvido para a empresa parceira Akaer, empresa brasileira de engenh
 O objetivo do projeto foi construir o Akpedia, uma solução de classificação automatizada de documentos técnicos, capaz de organizar o grande volume de documentação de engenharia produzido ao longo do ciclo de vida de um programa e facilitar a busca e a recuperação dessas informações.
 \
 \
-A aplicação reúne busca semântica por palavra, frase ou pergunta em linguagem natural, envio de novos documentos com sugestão automática de categoria, fila de aprovação para curadoria humana, indexação assíncrona do conteúdo dos documentos e controle de acesso por perfil e departamento. A solução foi dividida em três serviços: um back-end em Java/Spring Boot, um serviço de Machine Learning em Python/FastAPI e um front-end em Vue.js 3.
+A aplicação reúne busca semântica por palavra, frase ou pergunta em linguagem natural, chat com IA que responde citando os documentos de origem, envio de novos documentos com sugestão automática de título, descrição e categoria, fila de aprovação para curadoria humana, indexação assíncrona do conteúdo, login com perfis de acesso (Padrão, Aprovador e Administrador), visibilidade de categorias por setor, área administrativa e recursos de adequação à LGPD. A solução foi dividida em três serviços: um back-end em Java/Spring Boot, um serviço de Machine Learning em Python/FastAPI e um front-end em Vue.js 3, servidos em um único endereço por um nginx e autenticados pelo Keycloak.
 
 <div align="center">
 <table>
   <tr>
-    <td><!-- <img src="assets/6_semestre/akpedia-busca.png" alt="Tela de busca do Akpedia." width="450" /> --></td>
-    <td><!-- <img src="assets/6_semestre/akpedia-aprovacao.png" alt="Fila de aprovação de documentos do Akpedia." width="450" /> --></td>
+    <td><img src="assets/6_semestre/akpedia-login.png" alt="Tela de login do Akpedia, com o tema próprio no Keycloak." width="450" /></td>
+    <td><img src="assets/6_semestre/akpedia-busca.png" alt="Busca semântica do Akpedia encontrando o documento certo a partir de uma frase." width="450" /></td>
+  </tr>
+  <tr>
+    <td><img src="assets/6_semestre/akpedia-chat.png" alt="Chat com IA respondendo a partir dos documentos, com a fonte citada." width="450" /></td>
+    <td><img src="assets/6_semestre/akpedia-revisao.png" alt="Tela de revisão de documento pendente, com pré-visualização do PDF." width="450" /></td>
+  </tr>
+  <tr>
+    <td><img src="assets/6_semestre/akpedia-termos-aceite.png" alt="Aceite dos termos de uso antes de usar o sistema." width="450" /></td>
+    <td><img src="assets/6_semestre/akpedia-usuarios.png" alt="Gestão de usuários, papéis e situação dos termos de uso." width="450" /></td>
+  </tr>
+  <tr>
+    <td><img src="assets/6_semestre/akpedia-permissoes.png" alt="Permissões de categorias por setor." width="450" /></td>
+    <td><img src="assets/6_semestre/akpedia-auditoria.png" alt="Trilha de auditoria das ações e requisições à API." width="450" /></td>
   </tr>
 </table>
 </div>
@@ -635,16 +654,19 @@ A aplicação reúne busca semântica por palavra, frase ou pergunta em linguage
 ### Tecnologias Utilizadas
 
 - **Java 17** - Linguagem utilizada no desenvolvimento do back-end principal da aplicação.
-- **Spring Boot** - Framework utilizado na construção da API REST, com Spring Data JPA, Bean Validation, Actuator e Spring Data Redis.
+- **Spring Boot** - Framework utilizado na construção da API REST, com Spring Security (OAuth2 Resource Server), Spring Data JPA, Bean Validation, Spring Mail e Spring Data Redis.
+- **Keycloak** - Provedor de identidade utilizado no login, nos papéis de acesso e na gestão de usuários (OpenID Connect).
 - **Python** - Linguagem utilizada no serviço de processamento de documentos e geração de embeddings.
 - **FastAPI** - Framework utilizado na construção da API do serviço de Machine Learning.
 - **Sentence Transformers (multilingual-e5-small)** - Modelo utilizado para gerar os embeddings dos trechos dos documentos e das consultas de busca semântica.
+- **Ollama (Qwen 2.5)** - Modelo de linguagem executado localmente para responder às perguntas do chat a partir dos documentos encontrados.
 - **PostgreSQL / pgvector** - SGBD utilizado na persistência dos dados, com a extensão pgvector para armazenar e comparar os vetores da busca semântica.
 - **Flyway** - Ferramenta utilizada no versionamento das migrações do banco de dados.
 - **Redis (Streams)** - Utilizado como fila de indexação entre o back-end e o worker de processamento de documentos.
 - **Vue.js 3 / TypeScript** - Framework e linguagem utilizados no desenvolvimento da interface da aplicação web.
+- **nginx** - Proxy reverso que serve o front-end, a API e o Keycloak em um único endereço.
 - **Swagger / springdoc-openapi** - Utilizado na documentação interativa da API.
-- **Docker / Dev Containers** - Utilizados para padronizar o ambiente de desenvolvimento e subir os serviços de apoio (banco, Redis e conversão de documentos).
+- **Docker / Dev Containers** - Utilizados para padronizar o ambiente de desenvolvimento e subir os serviços de apoio (banco, Redis, Keycloak, nginx, Mailpit e conversão de documentos).
 - **GitHub Actions** - Plataforma utilizada na integração contínua dos três repositórios.
 - **JUnit, Pytest e Vitest** - Ferramentas utilizadas nos testes automatizados do back-end, do serviço de ML e do front-end.
 - **Git** - Ferramenta de controle de versão e colaboração em equipe, mantendo o histórico de alterações do código.
@@ -654,21 +676,17 @@ A aplicação reúne busca semântica por palavra, frase ou pergunta em linguage
 
 **Serviço de Machine Learning (Python / FastAPI) :**
 
-Fui responsável pela base do serviço de processamento de documentos e geração de embeddings, que sustenta toda a busca semântica do projeto. As principais entregas foram:
+Na primeira sprint, trabalhei na base do serviço de processamento de documentos, que sustenta a busca semântica do projeto:
 
 - Implementação da rota de processamento de documentos, que extrai o texto, divide o conteúdo em trechos (chunks) e gera os embeddings de cada um, com limite de tamanho de upload (413 para arquivos grandes demais, sem carregar o arquivo inteiro em memória) e modelo configurável por variável de ambiente.
-
-- Implementação da rota de embedding de consultas, separando o contrato entre vetorização de documentos e de consultas para aplicar automaticamente os prefixos `passage:` e `query:` exigidos pelos modelos e5, evitando uma perda silenciosa de qualidade na busca.
-
-- Carregamento do modelo na inicialização da aplicação, e não na primeira requisição: a primeira chamada caiu de cerca de 32 segundos para pouco mais de 0,1 segundo.
 
 - Criação do estágio de desenvolvimento da imagem Docker, com hot reload, ferramentas de teste e cache do modelo, e testes marcados como `slow` contra o modelo real, mantidos fora da esteira de CI.
 
 **Integração entre os Serviços (Java / Spring Boot) :**
 
-- Criação do `EmbeddingClient`, o ponto único de comunicação do back-end com o serviço de ML, com timeouts de conexão e leitura configurados e tradução das falhas em respostas que o cliente consegue tratar (503 quando o serviço está fora, 4xx repassado quando o erro é da entrada e 502 nos demais casos).
+- Criação do `EmbeddingClient`, o ponto único de comunicação do back-end com o serviço de ML, com timeouts de conexão e leitura configurados e tradução das falhas em respostas que o cliente consegue tratar (503 quando o serviço está fora, 4xx repassado quando o erro é da entrada e 502 nos demais casos), com testes de timeout sobre sockets reais.
 
-- Documentação da API com springdoc/Swagger e correção das respostas de erro da rota de arquivos, que eram recusadas pelo Swagger UI por causa do cabeçalho `Accept`.
+- Configuração do springdoc/Swagger na API e correção das respostas de erro da rota de arquivos, que eram recusadas pelo Swagger UI por causa do cabeçalho `Accept`.
 
 **Fluxo de Aprovação de Documentos :**
 
@@ -680,15 +698,43 @@ Fui responsável pela base do serviço de processamento de documentos e geraçã
 
 **Indexação Assíncrona com Redis Streams :**
 
-Fui responsável pela fila que leva os documentos aprovados até o worker de indexação. As principais entregas foram:
-
 - Provisionamento do Redis no ambiente e na esteira de CI, com criação idempotente do grupo de consumidores da stream `documents:processing` na subida do servidor.
 
 - Criação das rotas internas usadas pelo worker para baixar o arquivo e devolver os embeddings ou a falha do processamento, protegidas por token (`X-Internal-Token`). A gravação é idempotente e transacional, com bloqueio do documento, e a confirmação da mensagem (`XACK`) só acontece depois do commit, para que nenhum resultado se perca.
 
-- Recuperação de mensagens de workers interrompidos com `XAUTOCLAIM`: mensagens paradas são reenviadas e, após três entregas sem resultado, o documento é marcado como `FAILED`. Também criei a rota de reprocessamento de documentos com falha.
-
 - Integração do worker ao comando `akpedia run` do ambiente de desenvolvimento, compartilhando o token interno entre o servidor e o worker.
+
+**Autenticação e Controle de Acesso (Keycloak) :**
+
+Na terceira sprint, fui responsável por toda a frente de login e controle de acesso do sistema, no back-end e no front-end:
+
+- Inclusão do Keycloak no ambiente, com o realm `akpedia`, os papéis Padrão, Aprovador e Administrador, o setor do usuário dentro do token e telas de login com a identidade visual do Akpedia.
+
+- Proteção de toda a API com o token do Keycloak, exigindo o papel de Aprovador ou Administrador para revisar documentos, com respostas 401 e 403 no formato de erro da API e recusa do token de contas desativadas.
+
+- Criação automática do usuário no banco a partir do token no primeiro acesso, e atribuição dos envios, submissões e aprovações ao usuário logado.
+
+- Configuração do nginx para servir o front-end, a API e o Keycloak em um único endereço, mantendo o login e a aplicação na mesma origem.
+
+- No front-end, login pelo Keycloak antes de a aplicação abrir, envio do token em todas as chamadas, declaração dos papéis de cada página e tela de "sem permissão".
+
+**Área Administrativa :**
+
+- Gestão de usuários pela Admin API do Keycloak: criação de contas, alteração de papéis e de status, filtros por setor e papel e encerramento das sessões de um usuário desativado, sem nunca deixar o sistema sem um administrador ativo.
+
+- Cadastro dos sete setores da empresa e tela de permissões, uma grade de setores por categorias que define quais documentos cada setor pode ver.
+
+- Trilha de auditoria que registra todas as requisições à API e os principais eventos (termos aceitos, documentos aprovados, papéis alterados), com tela de consulta e filtros por tipo, ação, usuário e período.
+
+**Privacidade e LGPD :**
+
+- Termos de uso versionados: o administrador publica novas versões, numeradas em sequência, e todo usuário precisa aceitar a versão atual antes de usar a API (`403 terms_pending`), com registro de quem aceitou cada versão, de quem recusou e tela própria de aceite.
+
+- Exclusão da conta pelo próprio usuário, com um registro que repete as exclusões caso um backup do banco seja restaurado, para que um dado apagado não volte.
+
+- Página "Minha conta", onde o usuário edita seus dados e solicita ao administrador a troca de e-mail ou CPF, com validação dos dígitos e unicidade do CPF.
+
+- Ajustes no aviso de vazamento de dados, como a contagem de destinatários atingidos, e inclusão do Mailpit no ambiente de desenvolvimento para testar o envio de e-mails.
 
 **Revisão de Código e Integração :**
 
@@ -700,36 +746,42 @@ Fui responsável pela fila que leva os documentos aprovados até o worker de ind
 
 ### Hard Skills
 
-- **Python / FastAPI** - Construção de rotas de processamento de documentos e de embedding de consultas, com configuração centralizada, carregamento do modelo no ciclo de vida da aplicação (lifespan) e respostas de erro padronizadas e compartilhadas entre as rotas.
+- **Java / Spring Boot** - Desenvolvimento de controllers, services e clientes HTTP com tratamento de falhas e timeouts, Spring Security como servidor de recursos OAuth2, filtros para auditoria e para as regras de acesso (termos pendentes, conta desativada, CPF recusado) e paginação, com testes de unidade, de slice web e de timeouts sobre sockets reais.
 
-- **Machine Learning / Busca Semântica** - Uso de modelos de embedding (Sentence Transformers, família e5), divisão de documentos em trechos, vetores normalizados de 384 dimensões e compreensão de como o papel de cada texto (documento ou consulta) afeta a qualidade da busca.
+- **Keycloak / OpenID Connect** - Configuração de realm, clientes, papéis e tema de login, leitura de claims do token JWT, uso da Admin API para gerenciar usuários e sessões e integração do login ao front-end.
 
-- **Java / Spring Boot** - Desenvolvimento de controllers, services e clientes HTTP com tratamento de falhas e timeouts, filtros de autenticação para rotas internas, tarefas agendadas e paginação, com testes de unidade, de slice web e de timeouts sobre sockets reais.
+- **Segurança e LGPD** - Controle de acesso por papel e por setor, trilha de auditoria, termos de uso versionados com aceite registrado, exclusão de conta resistente à restauração de backup e validação de dados pessoais como o CPF.
 
-- **Redis Streams** - Uso de grupos de consumidores, `XADD`, `XACK`, `XPENDING` e `XAUTOCLAIM` para construir uma fila de processamento confiável, com reenvio, limite de tentativas e confirmação apenas após a gravação.
+- **Python / FastAPI** - Construção da rota de processamento de documentos, com configuração centralizada e respostas de erro padronizadas.
+
+- **Machine Learning / Busca Semântica** - Uso de modelos de embedding (Sentence Transformers, família e5), divisão de documentos em trechos e vetores normalizados de 384 dimensões.
+
+- **Redis Streams** - Uso de grupos de consumidores, `XADD` e `XACK` para construir uma fila de processamento confiável, com confirmação apenas após a gravação.
 
 - **PostgreSQL / pgvector / Flyway** - Armazenamento de embeddings para busca vetorial, migrações versionadas com carga de dados de referência e uso de transações com bloqueio de linha (`SELECT ... FOR UPDATE`) para evitar gravações duplicadas.
 
-- **Sistemas Distribuídos** - Comunicação entre serviços independentes, idempotência, garantia de entrega "pelo menos uma vez" e tratamento de cenários de falha parcial (serviço fora do ar, worker interrompido, confirmação perdida).
+- **Sistemas Distribuídos** - Comunicação entre serviços independentes, idempotência, garantia de entrega "pelo menos uma vez" e tratamento de cenários de falha parcial (serviço fora do ar, confirmação perdida).
 
-- **Docker** - Imagens com estágio de desenvolvimento, cache de modelo e serviços de apoio (Redis) no Docker Compose e na esteira de CI.
+- **Vue.js 3 / TypeScript** - Telas de administração (usuários, permissões, auditoria e termos), página da conta e aceite dos termos, com rotas protegidas por papel, diálogos de confirmação e componentes reutilizáveis como o seletor de datas.
 
-- **Testes Automatizados** - Testes com JUnit e Mockito no back-end e Pytest (com fakeredis) no serviço de ML, separando os testes lentos que dependem do modelo real.
+- **Docker / nginx** - Imagens com estágio de desenvolvimento, serviços de apoio no Docker Compose (Redis, Keycloak, nginx e Mailpit) e proxy reverso unificando front-end, API e autenticação.
 
-- **Git** - Trabalho com três repositórios como submódulos, branches por card, Conventional Commits com o código da tarefa e resolução de conflitos na integração com a `develop`.
+- **Testes Automatizados** - Testes com JUnit e Mockito no back-end, Pytest no serviço de ML e Vitest no front-end, separando os testes lentos que dependem do modelo real.
 
-- **GitHub** - Revisão e merge de Pull Requests e configuração dos serviços utilizados pelos workflows de CI.
+- **Git / GitHub** - Trabalho com três repositórios como submódulos, branches por card, Conventional Commits com o código da tarefa, revisão e merge de Pull Requests e resolução de conflitos na integração com a `develop`.
 
 ### Soft Skills
 
-- **Autonomia técnica** - Depois de atuar como Product Owner no 3º semestre e como Scrum Master no 5º, voltei ao time de desenvolvimento assumindo as partes mais técnicas e menos visíveis do sistema, como o serviço de ML e a fila de indexação, de forma autônoma e com decisões bem justificadas.
+- **Autonomia técnica** - Depois de atuar como Product Owner no 3º semestre e como Scrum Master no 5º, voltei ao time de desenvolvimento assumindo frentes inteiras de forma autônoma: a integração com o serviço de ML, a fila de indexação e, na última sprint, todo o login, a área administrativa e os recursos de LGPD.
 
-- **Pensamento crítico e atenção a falhas** - Construir a comunicação entre serviços exigiu pensar no que acontece quando algo dá errado: um serviço que para de responder, um worker que cai no meio de um documento ou uma confirmação que se perde. Antecipar esses cenários foi tão importante quanto fazer o caminho feliz funcionar.
+- **Pensamento crítico e atenção a falhas** - Construir a comunicação entre serviços e as regras de acesso exigiu pensar no que acontece quando algo dá errado: um serviço que para de responder, uma confirmação que se perde, um administrador que desativa a própria conta ou um backup restaurado que traria de volta dados já excluídos. Antecipar esses cenários foi tão importante quanto fazer o caminho feliz funcionar.
+
+- **Responsabilidade com dados pessoais** - Trabalhar com termos de uso, auditoria, CPF e exclusão de conta trouxe a preocupação de que o sistema não apenas funcionasse, mas tratasse os dados das pessoas de forma correta e rastreável.
 
 - **Colaboração e revisão de código** - A revisão das Pull Requests dos colegas e a integração das branches com a `develop` exigiram leitura cuidadosa do código de outras pessoas e conversas para resolver conflitos sem descartar o trabalho de ninguém.
 
 - **Comunicação técnica** - Cada entrega foi acompanhada de mensagens de commit e documentação explicando não só o que mudou, mas por que, facilitando a revisão e o uso das rotas pelo restante da equipe.
 
-- **Aprendizado contínuo** - O projeto exigiu aprender tecnologias novas em pouco tempo, como modelos de embedding, busca vetorial e Redis Streams, e aplicá-las no projeto dentro do prazo de cada sprint.
+- **Aprendizado contínuo** - O projeto exigiu aprender tecnologias novas em pouco tempo, como modelos de embedding, busca vetorial, Redis Streams e Keycloak, e aplicá-las no projeto dentro do prazo de cada sprint.
 
 </details>
